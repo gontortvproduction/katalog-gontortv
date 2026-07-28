@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Katalog Sewa Alat - Gontor TV Production House</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    colors: {
+                        navy: {
+                            800: '#0f172a',
+                            900: '#090d16',
+                            950: '#030712'
+                        },
+                        gold: {
+                            400: '#fbbf24',
+                            500: '#f59e0b',
+                            600: '#d97706',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #0b0f19; color: #f3f4f6; }
+        .glass-panel {
+            background: rgba(17, 24, 39, 0.75);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .glass-card {
+            background: rgba(30, 41, 59, 0.5);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .glass-card:hover {
+            border-color: rgba(245, 158, 11, 0.4);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px -10px rgba(245, 158, 11, 0.15);
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: rgba(15, 23, 42, 0.6);
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: rgba(245, 158, 11, 0.3);
+            border-radius: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: rgba(245, 158, 11, 0.6);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between custom-scrollbar selection:bg-gold-500 selection:text-navy-950">
+
+    <!-- Header Navigation -->
+    <header class="sticky top-0 z-40 glass-panel border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="w-11 h-11 rounded-xl bg-gradient-to-tr from-gold-600 to-gold-400 flex items-center justify-center shadow-lg shadow-gold-500/20 text-navy-950 font-black text-xl">
+                    <i class="fa-solid fa-video"></i>
+                </div>
+                <div>
+                    <h1 class="text-lg font-bold tracking-tight text-white flex items-center gap-2">
+                        GONTOR TV
+                        <span class="text-[10px] bg-gold-500/20 text-gold-400 border border-gold-500/30 px-2 py-0.5 rounded-full uppercase font-bold tracking-wider">Production House</span>
+                    </h1>
+                    <p class="text-xs text-gray-400">Pondok Modern Darussalam Gontor</p>
+                </div>
+            </div>
+
+            <!-- Header Quick Info & Cart Trigger -->
+            <div class="flex items-center gap-4">
+                <a href="https://wa.me/628133138366" target="_blank" class="hidden md:flex items-center gap-2 text-xs text-gray-300 hover:text-gold-400 transition bg-white/5 hover:bg-white/10 px-3 py-2 rounded-lg border border-white/5">
+                    <i class="fa-brands fa-whatsapp text-emerald-400 text-sm"></i>
+                    <span>+62 813-3138-366</span>
+                </a>
+                <button onclick="toggleCartModal()" class="relative bg-gradient-to-r from-gold-500 to-gold-600 hover:from-gold-400 hover:to-gold-500 text-navy-950 font-bold px-4 py-2.5 rounded-xl shadow-lg shadow-gold-500/20 flex items-center gap-2 transition active:scale-95">
+                    <i class="fa-solid fa-cart-shopping text-sm"></i>
+                    <span class="hidden sm:inline text-xs font-extrabold uppercase">Keranjang</span>
+                    <span id="cart-badge" class="bg-navy-950 text-gold-400 text-xs w-5 h-5 rounded-full flex items-center justify-center font-bold ml-1">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Hero Banner -->
+    <section class="relative overflow-hidden py-12 px-4 sm:px-6 lg:px-8 border-b border-white/5">
+        <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-gold-500/10 via-transparent to-transparent opacity-60"></div>
+        <div class="max-w-7xl mx-auto relative z-10 text-center">
+            <span class="inline-block px-3 py-1 bg-gold-500/10 border border-gold-500/30 text-gold-400 text-xs font-medium rounded-full mb-3">
+                <i class="fa-solid fa-award mr-1"></i> Peralatan Produksi Broadcast & Multimedia Resmi
+            </span>
+            <h2 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-white mb-4">
+                Katalog Sewa Alat <span class="text-transparent bg-clip-text bg-gradient-to-r from-gold-400 to-amber-200">Gontor TV</span>
+            </h2>
+            <p class="text-gray-400 text-sm sm:text-base max-w-2xl mx-auto mb-8 font-light leading-relaxed">
+                Pilih unit kamera, lensa, audio, drone, hingga perlengkapan live broadcast. Pemesanan praktis, estimasi transparan, dan langsung terhubung dengan WhatsApp Admin.
+            </p>
+
+            <!-- Search Bar & Filter -->
+            <div class="max-w-3xl mx-auto space-y-4">
+                <div class="relative">
+                    <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-gray-400"></i>
+                    <input type="text" id="search-input" onkeyup="filterProducts()" placeholder="Cari unit (contoh: Sony a7, Lip Clip On, Jimmy Jib, Drone)..." 
+                           class="w-full bg-slate-900/80 border border-white/10 rounded-2xl py-3.5 pl-11 pr-4 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-gold-500 transition shadow-inner">
+                </div>
+
+                <!-- Category Pills -->
+                <div class="flex items-center gap-2 overflow-x-auto pb-2 custom-scrollbar text-xs">
+                    <button onclick="setCategory('All')" class="cat-btn active bg-gold-500 text-navy-950 font-bold px-4 py-2 rounded-xl whitespace-nowrap transition">Semua Alat</button>
+                    <button onclick="setCategory('Kamera')" class="cat-btn bg-slate-800 text-gray-300 hover:text-white px-4 py-2 rounded-xl whitespace-nowrap border border-white/5 transition">Kamera</button>
+                    <button onclick="setCategory('Lensa')" class="cat-btn bg-slate-800 text-gray-300 hover:text-white px-4 py-2 rounded-xl whitespace-nowrap border border-white/5 transition">Lensa</button>
+                    <button onclick="setCategory('Drone')" class="cat-btn bg-slate-800 text-gray-300 hover:text-white px-4 py-2 rounded-xl whitespace-nowrap border border-white/5 transition">Drone</button>
+                    <button onclick="setCategory('Audio')" class="cat-btn bg-slate-800 text-gray-300 hover:text-white px-4 py-2 rounded-xl whitespace-nowrap border border-white/5 transition">Audio</button>
+                    <button onclick="setCategory('Mixer & Converter')" class="cat-btn bg-slate-800 text-gray-300 hover:text-white px-4 py-2 rounded-xl whitespace-nowrap border border-white/5 transition">Mixer & Converter</button>
+                    <button onclick="setCategory('Support & Lighting')" class="cat-btn bg-slate-800 text-gray-300 hover:text-white px-4 py-2 rounded-xl whitespace-nowrap border border-white/5 transition">Support & Lighting</button>
+                    <button onclick="setCategory('Television')" class="cat-btn bg-slate-800 text-gray-300 hover:text-white px-4 py-2 rounded-xl whitespace-nowrap border border-white/5 transition">Television</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Content Area: Catalog & Floating Cart Sidebar -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex-grow">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+            
+            <!-- Equipment Catalog Grid (8 Cols) -->
+            <div class="lg:col-span-8">
+                <div class="flex items-center justify-between mb-6">
+                    <h3 class="text-lg font-bold text-white flex items-center gap-2">
+                        <i class="fa-solid fa-layer-group text-gold-500"></i>
+                        <span id="category-title">Semua Unit Alat</span>
+                    </h3>
+                    <span id="item-count" class="text-xs text-gray-400">0 Unit Ditemukan</span>
+                </div>
+
+                <!-- Products Grid -->
+                <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <!-- Dynamic rendering via JS -->
+                </div>
+            </div>
+
+            <!-- Desktop Sticky Order Summary Panel (4 Cols) -->
+            <div class="lg:col-span-4 hidden lg:block">
+                <div class="sticky top-28 glass-panel rounded-2xl p-6 shadow-2xl border border-white/10">
+                    <div class="flex items-center justify-between border-b border-white/10 pb-4 mb-4">
+                        <h3 class="font-bold text-white text-base flex items-center gap-2">
+                            <i class="fa-solid fa-receipt text-gold-500"></i> Ringkasan Sewa
+                        </h3>
+                        <button onclick="clearCart()" class="text-xs text-red-400 hover:text-red-300 transition">Reset</button>
+                    </div>
+
+                    <!-- Cart Item List -->
+                    <div id="cart-list-desktop" class="max-h-60 overflow-y-auto space-y-3 mb-4 custom-scrollbar pr-1">
+                        <!-- Rendered via JS -->
+                    </div>
+
+                    <!-- Duration Selector & Totals -->
+                    <div class="bg-slate-900/90 rounded-xl p-4 border border-white/5 mb-5 space-y-3">
+                        <div class="flex items-center justify-between">
+                            <label for="duration-desktop" class="text-xs text-gray-400 font-medium">Durasi Sewa (Hari):</label>
+                            <div class="flex items-center gap-2">
+                                <button onclick="changeDuration(-1)" class="w-7 h-7 bg-slate-800 text-white rounded-lg hover:bg-slate-700 font-bold text-sm flex items-center justify-center">-</button>
+                                <input type="number" id="duration-desktop" value="1" min="1" onchange="updateCalculations()" class="w-12 text-center bg-transparent text-gold-400 font-bold text-sm focus:outline-none">
+                                <button onclick="changeDuration(1)" class="w-7 h-7 bg-slate-800 text-white rounded-lg hover:bg-slate-700 font-bold text-sm flex items-center justify-center">+</button>
+                            </div>
+                        </div>
+
+                        <div class="border-t border-white/10 pt-3 flex justify-between items-baseline">
+                            <span class="text-xs text-gray-400">TOTAL ESTIMASI BIAYA:</span>
+                            <span id="grand-total-desktop" class="text-xl font-extrabold text-gold-400">Rp0</span>
+                        </div>
+                    </div>
+
+                    <!-- Form Input -->
+                    <form id="booking-form-desktop" onsubmit="submitWhatsApp(event)" class="space-y-3">
+                        <div>
+                            <label class="block text-xs font-semibold text-gray-300 mb-1">Nama Penyewa *</label>
+                            <input type="text" id="renter-name" required placeholder="Contoh: Ustadz Ahmad / Zaid" class="w-full bg-slate-900 border border-white/10 rounded-xl px-3 py-2 text-xs text-white placeholder-gray-500 focus:outline-none focus:border-gold-500">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-gray-300 mb-1">Lembaga / Instansi / Individu *</label>
+                            <input type="text" id="renter-org" required placeholder="Contoh: Staf Pengasuhan / Panitia / Pribadi" class="w-full bg-slate-900 border border-white/10 rounded-xl px-3 py-2 text-xs text-white placeholder-gray-500 focus:outline-none focus:border-gold-500">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-gray-300 mb-1">Jadwal Pengambilan *</label>
+                            <input type="date" id="pickup-date" required class="w-full bg-slate-900 border border-white/10 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-gold-500">
+                        </div>
+
+                        <button type="submit" class="w-full mt-2 bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 text-white font-bold py-3 px-4 rounded-xl shadow-lg shadow-emerald-500/20 flex items-center justify-center gap-2 transition text-sm">
+                            <i class="fa-brands fa-whatsapp text-lg"></i>
+                            <span>Kirim Pemesanan WhatsApp</span>
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Terms & Conditions Section -->
+        <section class="mt-16 pt-12 border-t border-white/10">
+            <div class="text-center mb-8">
+                <span class="text-xs font-bold text-gold-500 tracking-wider uppercase">Ketentuan Resmi</span>
+                <h3 class="text-2xl font-bold text-white mt-1">Syarat & Ketentuan Sewa (Terms & Conditions)</h3>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="glass-card p-5 rounded-2xl">
+                    <div class="w-10 h-10 rounded-xl bg-gold-500/10 border border-gold-500/20 text-gold-400 flex items-center justify-center mb-4">
+                        <i class="fa-solid fa-id-card text-lg"></i>
+                    </div>
+                    <h4 class="font-bold text-white text-base mb-2">1. Identitas Resmi</h4>
+                    <p class="text-xs text-gray-400 leading-relaxed">
+                        Penyewa wajib menyerahkan kartu identitas asli yang berlaku (KTP / SIM / Kartu Tanda Mahasiswa / Kartu Pengenal Resmi).
+                    </p>
+                </div>
+
+                <div class="glass-card p-5 rounded-2xl">
+                    <div class="w-10 h-10 rounded-xl bg-gold-500/10 border border-gold-500/20 text-gold-400 flex items-center justify-center mb-4">
+                        <i class="fa-solid fa-clock text-lg"></i>
+                    </div>
+                    <h4 class="font-bold text-white text-base mb-2">2. Durasi Sewa</h4>
+                    <p class="text-xs text-gray-400 leading-relaxed">
+                        Hitungan sewa berlaku 1x24 jam sejak pengambilan barang. Keterlambatan pengembalian akan dikenakan denda proporsional per jam.
+                    </p>
+                </div>
+
+                <div class="glass-card p-5 rounded-2xl">
+                    <div class="w-10 h-10 rounded-xl bg-gold-500/10 border border-gold-500/20 text-gold-400 flex items-center justify-center mb-4">
+                        <i class="fa-solid fa-clipboard-check text-lg"></i>
+                    </div>
+                    <h4 class="font-bold text-white text-base mb-2">3. Pemeriksaan Peralatan</h4>
+                    <p class="text-xs text-gray-400 leading-relaxed">
+                        Pengecekan fungsi dan kelengkapan unit dilakukan sebelum dan sesudah masa sewa bersama teknisi Gontor TV.
+                    </p>
+                </div>
+
+                <div class="glass-card p-5 rounded-2xl">
+                    <div class="w-10 h-10 rounded-xl bg-gold-500/10 border border-gold-500/20 text-gold-400 flex items-center justify-center mb-4">
+                        <i class="fa-solid fa-shield-halved text-lg"></i>
+                    </div>
+                    <h4 class="font-bold text-white text-base mb-2">4. Tanggung Jawab</h4>
+                    <p class="text-xs text-gray-400 leading-relaxed">
+                        Kerusakan atau kehilangan unit selama masa sewa menjadi tanggung jawab penuh pihak penyewa sesuai dengan biaya perbaikan atau penggantian unit.
+                    </p>
+                </div>
+
+                <div class="glass-card p-5 rounded-2xl md:col-span-2 lg:col-span-2">
+                    <div class="w-10 h-10 rounded-xl bg-gold-500/10 border border-gold-500/20 text-gold-400 flex items-center justify-center mb-4">
+                        <i class="fa-solid fa-truck-fast text-lg"></i>
+                    </div>
+                    <h4 class="font-bold text-white text-base mb-2">5. Penggunaan Luar Kota / Khusus</h4>
+                    <p class="text-xs text-gray-400 leading-relaxed">
+                        Untuk penggunaan kebutuhan khusus, broadcast skala besar, atau operasional luar kota, silakan lakukan konfirmasi terlebih dahulu ke tim teknis Gontor TV.
+                    </p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Mobile Drawer Modal Keranjang -->
+    <div id="cart-modal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex justify-end opacity-0 pointer-events-none transition-opacity duration-300">
+        <div class="w-full max-w-md bg-navy-900 border-l border-white/10 h-full flex flex-col p-6 shadow-2xl overflow-y-auto custom-scrollbar">
+            <div class="flex items-center justify-between pb-4 border-b border-white/10 mb-4">
+                <h3 class="text-base font-bold text-white flex items-center gap-2">
+                    <i class="fa-solid fa-cart-shopping text-gold-500"></i> Keranjang Sewa Anda
+                </h3>
+                <button onclick="toggleCartModal()" class="w-8 h-8 rounded-lg bg-white/5 text-gray-400 hover:text-white flex items-center justify-center">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div id="cart-list-mobile" class="flex-grow space-y-3 mb-4">
+                <!-- Mobile item cart -->
+            </div>
+
+            <div class="bg-slate-900/90 rounded-xl p-4 border border-white/5 mb-5 space-y-3">
+                <div class="flex items-center justify-between">
+                    <label for="duration-mobile" class="text-xs text-gray-400 font-medium">Durasi Sewa (Hari):</label>
+                    <div class="flex items-center gap-2">
+                        <button onclick="changeDuration(-1)" class="w-7 h-7 bg-slate-800 text-white rounded-lg font-bold text-sm flex items-center justify-center">-</button>
+                        <input type="number" id="duration-mobile" value="1" min="1" onchange="updateCalculations()" class="w-12 text-center bg-transparent text-gold-400 font-bold text-sm focus:outline-none">
+                        <button onclick="changeDuration(1)" class="w-7 h-7 bg-slate-800 text-white rounded-lg font-bold text-sm flex items-center justify-center">+</button>
+                    </div>
+                </div>
+
+                <div class="border-t border-white/10 pt-3 flex justify-between items-baseline">
+                    <span class="text-xs text-gray-400">TOTAL ESTIMASI BIAYA:</span>
+                    <span id="grand-total-mobile" class="text-xl font-extrabold text-gold-400">Rp0</span>
+                </div>
+            </div>
+
+            <form onsubmit="submitWhatsApp(event)" class="space-y-3">
+                <div>
+                    <label class="block text-xs font-semibold text-gray-300 mb-1">Nama Penyewa *</label>
+                    <input type="text" id="renter-name-mobile" required placeholder="Contoh: Ahmad / Zaid" class="w-full bg-slate-900 border border-white/10 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-gold-500">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-gray-300 mb-1">Lembaga / Instansi / Individu *</label>
+                    <input type="text" id="renter-org-mobile" required placeholder="Contoh: Staf Pengasuhan / Individu" class="w-full bg-slate-900 border border-white/10 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-gold-500">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-gray-300 mb-1">Jadwal Pengambilan *</label>
+                    <input type="date" id="pickup-date-mobile" required class="w-full bg-slate-900 border border-white/10 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-gold-500">
+                </div>
+
+                <button type="submit" class="w-full mt-2 bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 text-white font-bold py-3 px-4 rounded-xl shadow-lg shadow-emerald-500/20 flex items-center justify-center gap-2 transition text-sm">
+                    <i class="fa-brands fa-whatsapp text-lg"></i>
+                    <span>Kirim Pemesanan WhatsApp</span>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-navy-950 border-t border-white/10 mt-16 py-12 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div>
+                <div class="flex items-center gap-3 mb-3">
+                    <div class="w-8 h-8 rounded-lg bg-gold-500 flex items-center justify-center text-navy-950 font-black">
+                        <i class="fa-solid fa-video text-xs"></i>
+                    </div>
+                    <span class="font-bold text-white tracking-wide">GONTOR TV</span>
+                </div>
+                <p class="text-xs text-gray-400 leading-relaxed mb-4">
+                    Production House resmi Pondok Modern Darussalam Gontor. Menyediakan layanan sewa alat broadcast, pembuatan video dokumenter, live streaming, dan multimedia profesional.
+                </p>
+            </div>
+
+            <div>
+                <h4 class="text-sm font-bold text-white mb-3 flex items-center gap-2">
+                    <i class="fa-solid fa-location-dot text-gold-500"></i> Lokasi & Studio
+                </h4>
+                <p class="text-xs text-gray-400 leading-relaxed">
+                    Studio Gontor TV, Pondok Modern Darussalam Gontor,<br>
+                    Gontor, Mlarak, Kabupaten Ponorogo, Jawa Timur 63472
+                </p>
+            </div>
+
+            <div>
+                <h4 class="text-sm font-bold text-white mb-3 flex items-center gap-2">
+                    <i class="fa-solid fa-headset text-gold-500"></i> Kontak & Media Sosial
+                </h4>
+                <ul class="space-y-2 text-xs text-gray-400">
+                    <li>
+                        <a href="https://wa.me/628133138366" target="_blank" class="hover:text-emerald-400 transition flex items-center gap-2">
+                            <i class="fa-brands fa-whatsapp text-sm text-emerald-400"></i> +62 813-3138-366 (Hotline)
+                        </a>
+                    </li>
+                    <li>
+                        <a href="https://www.instagram.com/gontor_tv/" target="_blank" class="hover:text-pink-400 transition flex items-center gap-2">
+                            <i class="fa-brands fa-instagram text-sm text-pink-400"></i> @gontor_tv
+                        </a>
+                    </li>
+                    <li>
+                        <a href="https://www.youtube.com/@gontortv" target="_blank" class="hover:text-red-400 transition flex items-center gap-2">
+                            <i class="fa-brands fa-youtube text-sm text-red-500"></i> Gontor TV Official YouTube
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="max-w-7xl mx-auto border-t border-white/5 mt-8 pt-6 text-center text-xs text-gray-500">
+            &copy; 2026 Gontor TV Production House. Pondok Modern Darussalam Gontor. All Rights Reserved.
+        </div>
+    </footer>
+
+    <!-- JavaScript Application Logic -->
+    <script>
+        // PASTE / TEMPEL URL GOOGLE APPS SCRIPT ANDA DI BWAH INI:
+        const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyy_qK2jttTVTSZIXOEHh2J0MaB-Duet7Ae2M-Zbnr1P0BPxBroxuVWcxt9EClZypKV/exec";
+
+        // Full Products Database extracted from pricing sheet
+        const products = [
+            // Kamera
+            { id: 1, name: "Sony PXW X70", category: "Kamera", price: 350000, desc: "Camcorder profesional 1-inch sensor, 4K ready", unit: "pcs" },
+            { id: 2, name: "Sony NX 100", category: "Kamera", price: 350000, desc: "Full HD Camcorder dengan optical zoom tinggi", unit: "pcs" },
+            { id: 3, name: "Sony a7 mark III (body only)", category: "Kamera", price: 350000, desc: "Full-frame Mirrorless kamera untuk foto & video cinematic", unit: "pcs" },
+            { id: 4, name: "Panasonic MDH", category: "Kamera", price: 100000, desc: "Shoulder-mount camcorder dokumentasi event", unit: "pcs" },
+            { id: 5, name: "Sony Handycam", category: "Kamera", price: 75000, desc: "Kamera compact dokumentasi praktis", unit: "pcs" },
+            { id: 6, name: "Canon 700D (body only)", category: "Kamera", price: 75000, desc: "Kamera DSLR APS-C pemula & intermediate", unit: "pcs" },
+
+            // Lensa
+            { id: 7, name: "Sony FE 35mm f1.8", category: "Lensa", price: 150000, desc: "Lensa prime tajam aperture besar bokeh halus", unit: "pcs" },
+            { id: 8, name: "Tamron 18 - 200 mm", category: "Lensa", price: 80000, desc: "Lensa sapujagad serbaguna tele & wide", unit: "pcs" },
+            { id: 9, name: "Canon Fix 50 mm Ultrasonik f1.4", category: "Lensa", price: 70000, desc: "Lensa fix portrait premium f/1.4", unit: "pcs" },
+            { id: 10, name: "Canon Zoom 55 - 250 mm", category: "Lensa", price: 60000, desc: "Lensa telephoto zoom terjangkau", unit: "pcs" },
+            { id: 11, name: "Sony FE 28-70 3.5-5.6", category: "Lensa", price: 50000, desc: "Lensa kit zoom standar full frame", unit: "pcs" },
+            { id: 12, name: "Canon EF-S 10 - 18 mm", category: "Lensa", price: 50000, desc: "Lensa ultra wide angle lanskap & arsitektur", unit: "pcs" },
+            { id: 13, name: "Canon Fix 50 mm f1.8", category: "Lensa", price: 40000, desc: "Lensa fix portrait standar", unit: "pcs" },
+            { id: 14, name: "Canon EF-S 18 - 55 mm", category: "Lensa", price: 30000, desc: "Lensa kit standar APS-C", unit: "pcs" },
+
+            // Drone
+            { id: 15, name: "DJI AIR 3 RC2", category: "Drone", price: 350000, desc: "Paket Drone Dual Camera 4K (2 Baterai + Smart Controller)", unit: "Paket" },
+
+            // Audio
+            { id: 16, name: "Tascam Recorder", category: "Audio", price: 150000, desc: "Audio recorder multi-channel profesional", unit: "pcs" },
+            { id: 17, name: "Mic Clip On Senheiser", category: "Audio", price: 150000, desc: "Wireless lavalier microphone jernih standar broadcast", unit: "pcs" },
+            { id: 18, name: "Zoom H4N Recorder", category: "Audio", price: 100000, desc: "Handy audio recorder 4-track", unit: "pcs" },
+            { id: 19, name: "Focusrite 2i2 soundcard", category: "Audio", price: 70000, desc: "Audio interface USB recording studio", unit: "pcs" },
+            { id: 20, name: "Mic Clip On Boya", category: "Audio", price: 50000, desc: "Clip-on lavalier mic serbaguna", unit: "pcs" },
+
+            // Mixer & Converter
+            { id: 21, name: "Atem Black Magic 8 Channel", category: "Mixer & Converter", price: 2500000, desc: "Video switcher live production 8 input profesional", unit: "pcs" },
+            { id: 22, name: "HDMI Wireless", category: "Mixer & Converter", price: 300000, desc: "Transmitter & Receiver video tanpa kabel", unit: "pcs" },
+            { id: 23, name: "Converter Atem SDI to HDMI", category: "Mixer & Converter", price: 100000, desc: "Micro converter SDI ke HDMI", unit: "pcs" },
+            { id: 24, name: "Converter Atem HDMI to SDI", category: "Mixer & Converter", price: 100000, desc: "Micro converter HDMI ke SDI", unit: "pcs" },
+
+            // Support & Lighting
+            { id: 25, name: "Jimmy Jib", category: "Support & Lighting", price: 2000000, desc: "Kamera Jib Arm Crane liputan event besar & panggung", unit: "pcs" },
+            { id: 26, name: "Eartech Ultralite HD", category: "Support & Lighting", price: 300000, desc: "Intercom Wireless Crew Headset (1 Set)", unit: "Set" },
+            { id: 27, name: "Ronin S2", category: "Support & Lighting", price: 250000, desc: "3-Axis Gimbal Stabilizer kamera DSLR/Mirrorless", unit: "pcs" },
+            { id: 28, name: "Glide Cam", category: "Support & Lighting", price: 100000, desc: "Handheld mechanical stabilizer", unit: "pcs" },
+            { id: 29, name: "Kabel SDI 100 M", category: "Support & Lighting", price: 100000, desc: "Kabel transmisi video jarak jauh 100m", unit: "pcs" },
+            { id: 30, name: "Lighting", category: "Support & Lighting", price: 70000, desc: "Lampu penerangan continuous LED video", unit: "pcs" },
+            { id: 31, name: "Kabel SDI 50 M", category: "Support & Lighting", price: 70000, desc: "Kabel transmisi video 50m", unit: "pcs" },
+            { id: 32, name: "Green Screen", category: "Support & Lighting", price: 60000, desc: "Background kain hijau studio chroma key", unit: "pcs" },
+            { id: 33, name: "LED 50 Smoker", category: "Support & Lighting", price: 60000, desc: "Efek lighting / smoker pendukung visual", unit: "pcs" },
+            { id: 34, name: "Shoulder Rig", category: "Support & Lighting", price: 50000, desc: "Penyangga bahu kamera panggul stabil", unit: "pcs" },
+            { id: 35, name: "Flash Eksternal", category: "Support & Lighting", price: 50000, desc: "Speedlite flash lighting fotografi", unit: "pcs" },
+            { id: 36, name: "Kabel SDI 30 M", category: "Support & Lighting", price: 50000, desc: "Kabel SDI broadcast 30m", unit: "pcs" },
+            { id: 37, name: "Kabel HDMI", category: "Support & Lighting", price: 50000, desc: "Kabel HDMI high speed", unit: "pcs" },
+            { id: 38, name: "Kabel LAN", category: "Support & Lighting", price: 50000, desc: "Kabel jaringan LAN High Speed", unit: "pcs" },
+            { id: 39, name: "Statip", category: "Support & Lighting", price: 30000, desc: "Stand / Statip heavy duty", unit: "pcs" },
+            { id: 40, name: "Kabel SDI 10 M", category: "Support & Lighting", price: 30000, desc: "Kabel SDI 10m", unit: "pcs" },
+            { id: 41, name: "Reflektor", category: "Support & Lighting", price: 30000, desc: "Reflektor cahaya 5 in 1", unit: "pcs" },
+            { id: 42, name: "Tripod", category: "Support & Lighting", price: 30000, desc: "Tripod kamera standar", unit: "pcs" },
+
+            // Television
+            { id: 43, name: "TV Smart 60\"", category: "Television", price: 250000, desc: "Monitor TV Smart 60 Inch untuk display live event", unit: "pcs" },
+            { id: 44, name: "TV Smart 43\"", category: "Television", price: 200000, desc: "Monitor TV Smart 43 Inch untuk stage monitor", unit: "pcs" }
+        ];
+
+        let cart = [];
+        let currentCategory = 'All';
+        let duration = 1;
+
+        // Initialize App
+        document.addEventListener('DOMContentLoaded', () => {
+            renderProducts();
+            // Set default date to tomorrow
+            const tomorrow = new Date();
+            tomorrow.setDate(tomorrow.getDate() + 1);
+            const dateStr = tomorrow.toISOString().split('T')[0];
+            
+            document.getElementById('pickup-date').value = dateStr;
+            document.getElementById('pickup-date-mobile').value = dateStr;
+        });
+
+        // Set Filter Category
+        function setCategory(cat) {
+            currentCategory = cat;
+            document.getElementById('category-title').innerText = cat === 'All' ? 'Semua Unit Alat' : 'Kategori: ' + cat;
+            
+            // Toggle active pill UI
+            const buttons = document.querySelectorAll('.cat-btn');
+            buttons.forEach(btn => {
+                if (btn.innerText.includes(cat) || (cat === 'All' && btn.innerText === 'Semua Alat')) {
+                    btn.className = "cat-btn active bg-gold-500 text-navy-950 font-bold px-4 py-2 rounded-xl whitespace-nowrap transition";
+                } else {
+                    btn.className = "cat-btn bg-slate-800 text-gray-300 hover:text-white px-4 py-2 rounded-xl whitespace-nowrap border border-white/5 transition";
+                }
+            });
+
+            renderProducts();
+        }
+
+        // Search Filter
+        function filterProducts() {
+            renderProducts();
+        }
+
+        // Render Products Grid
+        function renderProducts() {
+            const grid = document.getElementById('product-grid');
+            const searchKeyword = document.getElementById('search-input').value.toLowerCase();
+
+            const filtered = products.filter(p => {
+                const matchCategory = currentCategory === 'All' || p.category === currentCategory;
+                const matchSearch = p.name.toLowerCase().includes(searchKeyword) || p.desc.toLowerCase().includes(searchKeyword);
+                return matchCategory && matchSearch;
+            });
+
+            document.getElementById('item-count').innerText = `${filtered.length} Unit Ditemukan`;
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `
+                    <div class="col-span-full py-12 text-center text-gray-500">
+                        <i class="fa-solid fa-box-open text-4xl mb-3 text-slate-700"></i>
+                        <p class="text-sm">Tidak ditemukan unit yang sesuai pencarian.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            grid.innerHTML = filtered.map(item => {
+                const inCart = cart.find(c => c.id === item.id);
+                const qtyInCart = inCart ? inCart.qty : 0;
+
+                return `
+                    <div class="glass-card rounded-2xl p-4 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-start justify-between gap-2 mb-2">
+                                <span class="text-[10px] bg-white/5 text-gold-400 border border-white/10 px-2 py-0.5 rounded-md font-semibold">
+                                    ${item.category}
+                                </span>
+                                <span class="text-xs text-gray-400 font-medium">${item.unit}</span>
+                            </div>
+                            <h4 class="font-bold text-white text-base leading-snug mb-1">${item.name}</h4>
+                            <p class="text-xs text-gray-400 font-light mb-4 line-clamp-2">${item.desc}</p>
+                        </div>
+
+                        <div class="pt-3 border-t border-white/5 flex items-center justify-between mt-auto">
+                            <div>
+                                <span class="text-[10px] text-gray-400 block">Sewa / Hari</span>
+                                <span class="text-sm font-extrabold text-gold-400">Rp${item.price.toLocaleString('id-ID')}</span>
+                            </div>
+
+                            ${qtyInCart > 0 ? `
+                                <div class="flex items-center gap-2 bg-slate-900 border border-gold-500/40 rounded-xl p-1">
+                                    <button onclick="updateCartQty(${item.id}, -1)" class="w-6 h-6 bg-slate-800 text-white rounded-lg flex items-center justify-center font-bold text-xs hover:bg-slate-700">-</button>
+                                    <span class="text-xs font-bold text-white px-1">${qtyInCart}</span>
+                                    <button onclick="updateCartQty(${item.id}, 1)" class="w-6 h-6 bg-gold-500 text-navy-950 rounded-lg flex items-center justify-center font-bold text-xs hover:bg-gold-400">+</button>
+                                </div>
+                            ` : `
+                                <button onclick="addToCart(${item.id})" class="bg-white/10 hover:bg-gold-500 hover:text-navy-950 text-white font-semibold text-xs px-3 py-2 rounded-xl transition flex items-center gap-1.5">
+                                    <i class="fa-solid fa-plus text-[10px]"></i> Tambah
+                                </button>
+                            `}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // Cart Logic
+        function addToCart(id) {
+            const product = products.find(p => p.id === id);
+            const existing = cart.find(c => c.id === id);
+
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                cart.push({ ...product, qty: 1 });
+            }
+
+            renderCart();
+            renderProducts();
+        }
+
+        function updateCartQty(id, change) {
+            const item = cart.find(c => c.id === id);
+            if (!item) return;
+
+            item.qty += change;
+            if (item.qty <= 0) {
+                cart = cart.filter(c => c.id !== id);
+            }
+
+            renderCart();
+            renderProducts();
+        }
+
+        function clearCart() {
+            cart = [];
+            renderCart();
+            renderProducts();
+        }
+
+        function changeDuration(delta) {
+            duration = Math.max(1, duration + delta);
+            document.getElementById('duration-desktop').value = duration;
+            document.getElementById('duration-mobile').value = duration;
+            updateCalculations();
+        }
+
+        function updateCalculations() {
+            const durValDesktop = parseInt(document.getElementById('duration-desktop').value) || 1;
+            duration = Math.max(1, durValDesktop);
+            
+            document.getElementById('duration-mobile').value = duration;
+
+            const subtotal = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+            const total = subtotal * duration;
+
+            const formattedTotal = 'Rp' + total.toLocaleString('id-ID');
+            document.getElementById('grand-total-desktop').innerText = formattedTotal;
+            document.getElementById('grand-total-mobile').innerText = formattedTotal;
+        }
+
+        function renderCart() {
+            const badge = document.getElementById('cart-badge');
+            const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+            badge.innerText = totalQty;
+
+            const cartDesktop = document.getElementById('cart-list-desktop');
+            const cartMobile = document.getElementById('cart-list-mobile');
+
+            if (cart.length === 0) {
+                const emptyHTML = `
+                    <div class="py-8 text-center text-gray-500">
+                        <i class="fa-solid fa-cart-arrow-down text-2xl mb-2 text-slate-700"></i>
+                        <p class="text-xs">Keranjang sewa Anda masih kosong.</p>
+                    </div>
+                `;
+                if (cartDesktop) cartDesktop.innerHTML = emptyHTML;
+                if (cartMobile) cartMobile.innerHTML = emptyHTML;
+                updateCalculations();
+                return;
+            }
+
+            const itemsHTML = cart.map(item => `
+                <div class="flex items-center justify-between bg-slate-900/80 p-2.5 rounded-xl border border-white/5 text-xs">
+                    <div class="flex-grow pr-2">
+                        <div class="font-bold text-white">${item.name}</div>
+                        <div class="text-[10px] text-gold-400">Rp${item.price.toLocaleString('id-ID')} x ${item.qty}</div>
+                    </div>
+                    <div class="flex items-center gap-1.5">
+                        <button onclick="updateCartQty(${item.id}, -1)" class="w-5 h-5 bg-slate-800 text-white rounded flex items-center justify-center text-xs hover:bg-slate-700">-</button>
+                        <span class="font-bold text-white text-xs min-w-[14px] text-center">${item.qty}</span>
+                        <button onclick="updateCartQty(${item.id}, 1)" class="w-5 h-5 bg-gold-500 text-navy-950 rounded flex items-center justify-center text-xs hover:bg-gold-400 font-bold">+</button>
+                    </div>
+                </div>
+            `).join('');
+
+            if (cartDesktop) cartDesktop.innerHTML = itemsHTML;
+            if (cartMobile) cartMobile.innerHTML = itemsHTML;
+
+            updateCalculations();
+        }
+
+        // WhatsApp Direct Booking Integration & Google Sheets Sync
+        async function submitWhatsApp(event) {
+            event.preventDefault();
+
+            if (cart.length === 0) {
+                alert("Keranjang sewa Anda masih kosong! Pilih alat terlebih dahulu.");
+                return;
+            }
+
+            // Sync inputs between desktop and mobile forms
+            const isMobile = window.innerWidth < 1024;
+            const name = isMobile ? document.getElementById('renter-name-mobile').value : document.getElementById('renter-name').value;
+            const org = isMobile ? document.getElementById('renter-org-mobile').value : document.getElementById('renter-org').value;
+            const date = isMobile ? document.getElementById('pickup-date-mobile').value : document.getElementById('pickup-date').value;
+
+            if (!name || !org || !date) {
+                alert("Harap lengkapi semua kolom form pemesanan.");
+                return;
+            }
+
+            let subtotal = 0;
+            let itemLinesArray = [];
+            let itemLines = cart.map((item, idx) => {
+                const totalItemPrice = item.price * item.qty;
+                subtotal += totalItemPrice;
+                itemLinesArray.push(`${item.name} (${item.qty} ${item.unit})`);
+                return `${idx + 1}. ${item.name} (${item.qty} ${item.unit}) - Rp${totalItemPrice.toLocaleString('id-ID')}`;
+            }).join('\n');
+
+            const grandTotal = subtotal * duration;
+            const formattedTotal = `Rp${grandTotal.toLocaleString('id-ID')}`;
+
+            // 1. Kirim Data ke Google Spreadsheet (secara latar belakang / background)
+            if (GOOGLE_SCRIPT_URL && GOOGLE_SCRIPT_URL !== "MASUKKAN_URL_WEB_APP_GOOGLE_SCRIPT_ANDA_DI_SINI") {
+                const payload = {
+                    name: name,
+                    org: org,
+                    date: date,
+                    duration: duration,
+                    items: itemLinesArray.join(", "),
+                    total: formattedTotal
+                };
+
+                try {
+                    // Mengirim POST request ke Google Apps Script
+                    fetch(GOOGLE_SCRIPT_URL, {
+                        method: 'POST',
+                        mode: 'no-cors', // Menghindari isu CORS pada Apps Script
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+                } catch (err) {
+                    console.error("Gagal mengirim data ke Google Sheets:", err);
+                }
+            }
+
+            // 2. Format WhatsApp Message
+            const message = `DURASI SEWA: ${duration} Hari
+TOTAL ESTIMASI BIAYA: ${formattedTotal}
+----------------------------------------------
+Nama Penyewa: ${name}
+Lembaga / Instansi / Individu: ${org}
+Jadwal Pengambilan: ${date}
+
+Rincian Unit Sewa:
+${itemLines}`;
+
+            const phone = "628133138366"; // Official Gontor TV Hotline
+            const encodedUrl = `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
+
+            window.open(encodedUrl, '_blank');
+        }
+
+        // Toggle Drawer Cart Modal
+        function toggleCartModal() {
+            const modal = document.getElementById('cart-modal');
+            if (modal.classList.contains('opacity-0')) {
+                modal.classList.remove('opacity-0', 'pointer-events-none');
+            } else {
+                modal.classList.add('opacity-0', 'pointer-events-none');
+            }
+        }
+    </script>
+</body>
+</html>
